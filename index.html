@@ -28,6 +28,7 @@ button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
 .wrap{max-width:680px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-right)) calc(96px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
 .sub{color:var(--ink2);font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.reget{display:inline-block;margin-top:8px;font-size:13px;color:var(--ink2);text-decoration:underline}
 </style>
 </head>
 <body>
@@ -203,7 +204,14 @@ function icon(a){if(a.img&&IMG[a.img])return `<img class="ic" src="${IMG[a.img]}
  return `<svg class="ic" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${esc(a.c1||'#7c4dff')}"/><stop offset="1" stop-color="${esc(a.c2||'#3a1d8a')}"/></linearGradient></defs><rect width="100" height="100" fill="url(#${id})"/>${glyph}</svg>`}
 const IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const PROFILES=new Set(["spot-plus", "iro", "pixl", "mochi"]);
+// iOS gives each Home Screen app its own storage, so Bento cannot see what is installed. Like the App Store
+// after a download, Bento remembers which apps you tapped Get on and shows Open for them from then on.
+const GOT_KEY='bento.got.v1';
+const got=(()=>{try{return new Set(JSON.parse(localStorage.getItem(GOT_KEY)||'[]'))}catch(e){return new Set()}})();
+function markGot(id){got.add(id);try{localStorage.setItem(GOT_KEY,JSON.stringify([...got]))}catch(e){}}
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('[data-get]');if(!g)return;const id=g.dataset.get;setTimeout(()=>{markGot(id);all();if(!$('sheet').hidden)openApp(id)},1500)},true);
 function btn(a,pri){const u=safeUrl(a.url);
+ if(u&&a.kind==='PWA'&&got.has(a.id))return `<a class="get${pri?' pri':''}" href="${esc(u)}" target="_blank" rel="noopener" data-stop>Open</a>`;
  if(u&&a.kind==='PWA'&&IOS&&PROFILES.has(a.id))return `<a class="get${pri?' pri':''}" href="./profiles/${esc(a.id)}.mobileconfig" data-stop data-get="${esc(a.id)}">Get</a>`;
  if(u)return `<a class="get${pri?' pri':''}" href="${esc(u)}" target="_blank" rel="noopener" data-stop>${a.kind==='PWA'?'Open':'Get'}</a>`;
  return `<button class="get off" data-edit="${esc(a.id)}">${a.status==='Private'?'Add link':'Soon'}</button>`}
@@ -231,7 +239,7 @@ function all(){gi=0;renderToday();renderApps();renderSearch();renderLib()}
 
 function openApp(id){const a=apps.find(x=>x.id===id);if(!a)return;const u=safeUrl(a.url),x=a.extra&&safeUrl(a.extra.url);
  $('panel').innerHTML=`<div class="grab"><button class="x" data-close aria-label="Close"><svg width="12" height="12" viewBox="0 0 12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg></button></div>
- <div class="hd">${icon(a)}<div><h2>${esc(a.name)}</h2><p class="sub" style="font-size:15px">${esc(a.tag)}</p><div class="acts">${btn(a,1)}</div></div></div>
+ <div class="hd">${icon(a)}<div><h2>${esc(a.name)}</h2><p class="sub" style="font-size:15px">${esc(a.tag)}</p><div class="acts">${btn(a,1)}</div>${got.has(a.id)&&IOS&&PROFILES.has(a.id)?`<a class="reget" href="./profiles/${esc(a.id)}.mobileconfig" data-stop>Install again</a>`:''}</div></div>
  <div class="info"><div><small>Status</small><b>${esc(a.status)}</b><span>${a.status==='Live'?'Available':'In progress'}</span></div><div><small>Type</small><b>${a.kind==='PWA'?'Web':'PC'}</b><span>${a.kind==='PWA'?'Web app':'Windows'}</span></div><div><small>Category</small><b>${esc(a.cat)}</b><span>&nbsp;</span></div><div><small>Developer</small><b>coye2</b><span>&nbsp;</span></div></div>
  ${a.news?`<div class="blk"><h2>What’s New</h2><p>${esc(a.news)}</p></div>`:''}
  <div class="blk"><p>${esc(a.desc||'No description yet.')}</p></div>
