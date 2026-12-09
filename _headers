@@ -1,0 +1,7 @@
+# Each app's iPhone install profile. Safari only offers to install a profile served with this type.
+/profiles/*
+  Content-Type: application/x-apple-aspen-config
+  Cache-Control: no-store
+/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
