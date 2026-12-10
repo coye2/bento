@@ -2,6 +2,13 @@
 /profiles/*
   Content-Type: application/x-apple-aspen-config
   Cache-Control: no-store
+/sw.js
+  Cache-Control: no-cache
 /*
-  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'none'; script-src 'self' 'sha256-YMmIkOQo4fZbFTtuZlXspbfBmMDE1u9J1pFHFGAU7mY='; style-src 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; connect-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()
+  Cross-Origin-Opener-Policy: same-origin
