@@ -1,6 +1,6 @@
 // Bento offline: the store page and icons load from cache when there is no connection.
 // Install profiles are never cached (they must always be fresh).
-const C = 'bento-v2';
+const C = 'bento-v3';
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(['./', './manifest.webmanifest', './icon-180.png', './icon-96.png']))); self.skipWaiting(); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', e => {

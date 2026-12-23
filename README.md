@@ -42,3 +42,8 @@ Built-in listings live in `DEF` in `index.html`; edit them there so everyone get
 After changing the `<script>` in `index.html`, run `python3 tools/csp.py` so the CSP hash matches.
 
 Deploy from kinako: `gh-deploy coye2/bento`
+
+## Link previews and installs
+- `node tools/share.mjs` draws `og.png` and `og/<id>.png` and writes `app/<id>/index.html`, so a pasted `/app/<id>` link shows a card in Discord and opens that app in Bento. Run it after changing listings.
+- `python3 tools/profiles.py` rebuilds `profiles/<id>.mobileconfig` from `icons/<id>.png` (copy the app's current apple-touch-icon there first).
+- `python3 tools/csp.py` after editing the page's script.
