@@ -10,6 +10,7 @@ APPS = {  # id: (name, address)
     'kinako': ('kinako', 'https://cfterm.pwr97pnmkn.workers.dev/'),
     'ube': ('Ube', 'https://ube.pwr97pnmkn.workers.dev/'),
     'snappy': ('Snappy', 'https://snappy.pwr97pnmkn.workers.dev/'),
+    'hyoryu': ('HYORYU', 'https://hyoryu.pwr97pnmkn.workers.dev/'),
 }
 ns = uuid.UUID('6f1d3c0e-5b1a-4c3e-9a57-2b8e0b7f4a10')
 for id, (name, url) in APPS.items():

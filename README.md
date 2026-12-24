@@ -12,6 +12,7 @@
 | **Spot+** | Music without the limits |
 | **Iro** | A private drawing and colouring studio for kids |
 | **PIXL** | RPG Maker games in your browser |
+| **HYORYU** | A murder mystery visual novel |
 | **Mochi** | NX Infinity in the browser |
 | **kinako** | A Cloudflare terminal with a real Linux shell |
 | **NX Infinity** | Switch emulator for PC |
